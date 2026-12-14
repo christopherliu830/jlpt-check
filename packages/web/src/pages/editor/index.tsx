@@ -1,10 +1,9 @@
-import { prisma } from 'utils/prisma';
+import { getAllExercises } from 'utils/exercises';
 
 export { Editor as default } from 'components/Editor/Editor';
 
 export async function getServerSideProps() {
-  const exercises = await prisma.exercise.findMany({ include: { directive: true }});
   return {
-    props: { exercises }
-  }
+    props: { exercises: await getAllExercises() },
+  };
 }

@@ -30,7 +30,17 @@ const config: { thresholds: number[], fills: { [key: number]: string }} = {
   }
 }
 
+const thresholds = config.thresholds.map((t) => (t + 3) / 6);
 
+function JLPTBarLabel({ level, label }: { level: number; label: string }) {
+  return (
+    <>
+      <Box position="absolute" left={`${thresholds[level] * 100}%`} w="0" h="100%" overflow="visible">
+        <Box transform="translateX(-50%)" width="fit-content">{label}</Box>
+      </Box>
+    </>
+  );
+}
 
 export function Results() {
   const { quizHistory } = useQuiz();
@@ -45,7 +55,6 @@ export function Results() {
    * Ratings come back on a scale from [-3, 3].
    * We want to rescale to [0,1] for bar display and [5, 1] integer for JLPT
    */
-  const thresholds = config.thresholds.map((t) => (t + 3) / 6);
 
   useEffect(() => {
     const rating = getRating(quizHistory);
@@ -64,15 +73,6 @@ export function Results() {
   const ratingtoJlpt = (v: number) => Math.ceil(clamp(lerp(6, 0, v), 1, 5));
   const difficultyToJlpt = (v: number) => [0, 5, 4, 3, 2, 1][v];
 
-  function JLPTBarLabel({ level, label }: { level: number; label: string }) {
-    return (
-      <>
-        <Box position="absolute" left={`${thresholds[level] * 100}%`} w="0" h="100%" overflow="visible">
-          <Box transform="translateX(-50%)" width="fit-content">{label}</Box>
-        </Box>
-      </>
-    );
-  }
 
   useEffect(() => {
     if (quizHistory.length > 0) {

@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { Box, BoxProps } from '@chakra-ui/layout';
+import { Box, BoxProps } from '@chakra-ui/react';
 import {
   Flex,
   FlexProps,

@@ -1,5 +1,5 @@
 import React, { useReducer, useState } from 'react';
-import { Center, Text, Container } from '@chakra-ui/layout';
+import { Center, Text, Container } from '@chakra-ui/react';
 import { FadeInView } from '../FadeInView/FadeInView';
 import { WrittenChoice, ListeningChoice, MultipleChoice } from './QuizChoice';
 import { Button } from '@chakra-ui/react';

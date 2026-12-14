@@ -11,7 +11,7 @@ import { useRouter } from 'next/router';
 
 import { checkCorrect } from './util';
 
-import type { Exercise } from 'utils/prisma';
+import type { Exercise } from 'utils/exercises';
 import { useQuiz } from './QuizProvider';
 import { clamp } from 'utils/math';
 import Head from 'next/head';

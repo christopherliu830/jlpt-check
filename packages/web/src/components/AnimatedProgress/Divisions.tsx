@@ -8,7 +8,6 @@ export function Divisions({ bars }: { bars: number | number[] }) {
         .fill(0)
         .map((_, idx) => (idx + 1) / (bars + 1));
 
-  console.log(bars, divisionLocations, 's');
 
   return (
     <Box w="100%" h="100%" pos="absolute" display="flex" zIndex={2}>

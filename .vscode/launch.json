@@ -15,7 +15,7 @@
         "name": "Next.js: debug server-side",
         "type": "node-terminal",
         "request": "launch",
-        "command": "npm run dev",
+        "command": "yarn dev",
         "cwd": "${workspaceFolder}/packages/web"
       },
       {
@@ -28,7 +28,7 @@
         "name": "Next.js: debug full stack",
         "type": "node-terminal",
         "request": "launch",
-        "command": "npm run dev",
+        "command": "yarn dev",
         "serverReadyAction": {
           "pattern": "started server on .+, url: (https?://.+)",
           "uriFormat": "%s",

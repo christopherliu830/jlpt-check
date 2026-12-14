@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 
 type Interaction = 'base' | 'hover' | 'active';
 
-export default function Interactable({ children }: { children: (currentInteraction: Interaction) => JSX.Element }) {
+export default function Interactable({ children }: { children: (currentInteraction: Interaction) => React.JSX.Element }) {
   const [currentInteraction, setCurrentInteraction] = useState<Interaction>('base');
   const [hover, setHover] = useState(false);
   const [active, setActive] = useState(false);

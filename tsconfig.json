@@ -1,9 +1,0 @@
-{
-  "compilerOptions": { },
-  "exclude": ["node_modules", "packages/**/tests/**", "packages/**/dist/**"],
-  "references": [
-    {
-      "path": "./packages/*"
-    }
-  ]
-}

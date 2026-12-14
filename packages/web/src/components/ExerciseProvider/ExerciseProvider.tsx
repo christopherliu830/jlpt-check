@@ -1,5 +1,5 @@
 import React, { Dispatch, SetStateAction, useEffect, useState } from 'react';
-import { Exercise } from 'utils/prisma';
+import { Exercise } from 'utils/exercises';
 
 type ExerciseProviderContext = {
   exercise?: Exercise;

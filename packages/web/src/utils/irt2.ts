@@ -44,7 +44,7 @@ export function estimateAbilityEAP(answers: Array<0 | 1>, zeta: Array<Zeta>) {
   }
   return num / nf;
 
-  function likelihood(theta: any) {
+  function likelihood(theta: number) {
     return zeta.reduce((acc, zeta, i) => {
       const irf = itemResponseFunction(zeta, theta);
       return answers[i] === 1 ? acc * irf : acc * (1 - irf);
