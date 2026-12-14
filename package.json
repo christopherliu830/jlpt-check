@@ -1,6 +1,6 @@
 {
   "name": "jlpt-check",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "JLPT Check",
   "private": true,
   "workspaces": [
@@ -22,7 +22,7 @@
   },
   "homepage": "https://github.com/christopherliu830/jlpt-check#readme",
   "engines": {
-    "node": ">=20.9.0"
+    "node": ">=22.22.0"
   },
   "packageManager": "yarn@4.19.0"
 }

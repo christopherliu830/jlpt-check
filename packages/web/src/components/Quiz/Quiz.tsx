@@ -7,17 +7,16 @@ import { QuizResponse } from 'components/Quiz/QuizResponse';
 import { ExerciseProvider } from 'components/ExerciseProvider/ExerciseProvider';
 import { AnimatedProgressBar } from 'components/AnimatedProgress/AnimatedProgress';
 
-import { useRouter } from 'next/router';
+import { useNavigate } from 'react-router';
 
 import { checkCorrect } from './util';
 
 import type { Exercise } from 'utils/exercises';
 import { useQuiz } from './QuizProvider';
 import { clamp } from 'utils/math';
-import Head from 'next/head';
 
 export function Quiz({ exercises }: { exercises: Record<number, Exercise[]> }) {
-  const router = useRouter();
+  const navigate = useNavigate();
 
   const { quizHistory, setQuizHistory } = useQuiz();
 
@@ -60,7 +59,7 @@ export function Quiz({ exercises }: { exercises: Record<number, Exercise[]> }) {
 
     // If end of quiz, go to /results
     if (quizHistory.length === exercises[1].length) {
-      router.push('/results');
+      navigate('/results');
     }
   };
 
@@ -75,7 +74,7 @@ export function Quiz({ exercises }: { exercises: Record<number, Exercise[]> }) {
 
   return (
     <>
-      <Head><title>JLPTCheck Quiz</title></Head>
+      <title>JLPTCheck Quiz</title>
       <AnimatedProgressBar colorScheme="green" w="100%" max={exercises[1].length} value={quizHistory.length} />
       <Container maxW="4xl" centerContent pos="relative">
         <ExerciseProvider exercise={exercise}>

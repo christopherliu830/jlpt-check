@@ -1,6 +1,6 @@
 import { Button, Container, Text, Textarea } from "@chakra-ui/react";
-import Head from "next/head";
 import { useState } from "react";
+import { saveRecord } from "utils/api";
 
 export default function Contact() {
   const [text, setText] = useState('');
@@ -10,11 +10,11 @@ export default function Contact() {
   const handleSubmit = async () => {
     setLoading(true);
 
-    await fetch('/api/feedback', {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain' },
-      body: text.toString()
-    })
+    try {
+      await saveRecord('feedback', text.toString());
+    } catch (err) {
+      console.error(err);
+    }
 
     setSubmitted(true);
   }
@@ -22,7 +22,7 @@ export default function Contact() {
   if (submitted) {
     return (
       <Container maxW="4xl" centerContent alignItems="stretch">
-        <Head><title>JLPTCheck Contact</title></Head>
+        <title>JLPTCheck Contact</title>
         <Text fontSize="4xl" my={8}>Contact</Text>
         <Text>Thanks for the feedback!</Text>
       </Container>

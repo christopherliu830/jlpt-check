@@ -1,37 +1,15 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
-    "allowJs": true,
     "noEmit": true,
     "jsx": "react-jsx",
-    "incremental": true,
-    "plugins": [
-      {
-        "name": "next"
-      }
-    ],
+    "types": ["vite/client", "node"],
     "paths": {
-      "components/*": [
-        "./src/components/*"
-      ],
-      "theme/*": [
-        "./src/theme/*"
-      ],
-      "utils/*": [
-        "./src/utils/*"
-      ],
-      "pages/*": [
-        "./src/pages/*"
-      ]
+      "components/*": ["./src/components/*"],
+      "theme/*": ["./src/theme/*"],
+      "utils/*": ["./src/utils/*"],
+      "pages/*": ["./src/pages/*"]
     }
   },
-  "include": [
-    "next-env.d.ts",
-    "**/*.ts",
-    "**/*.tsx",
-    ".next/types/**/*.ts"
-  ],
-  "exclude": [
-    "node_modules"
-  ]
+  "include": ["src", "vite.config.ts"]
 }

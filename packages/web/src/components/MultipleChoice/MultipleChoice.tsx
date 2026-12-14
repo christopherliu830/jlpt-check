@@ -45,7 +45,7 @@ function MultipleChoice({ onSubmit, disabled }: MultipleChoiceProps) {
 
   const handleSubmit = () => {
     setSubmitted(true);
-    onSubmit && onSubmit(Array.from(selected.values()).map((x) => choices[x]));
+    onSubmit?.(Array.from(selected.values()).map((x) => choices[x]));
   };
 
   return (

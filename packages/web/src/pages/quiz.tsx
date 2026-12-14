@@ -1,11 +1,10 @@
-import type { GetServerSideProps } from 'next';
-import { getAllExercises, pickQuizExercises, type Exercise } from 'utils/exercises';
+import { Quiz } from 'components/Quiz/Quiz';
+import { Loading } from 'components/Loading/Loading';
+import { getAllExercises, pickQuizExercises } from 'utils/exercises';
+import { useAsync } from 'utils/useAsync';
 
-export { Quiz as default } from 'components/Quiz/Quiz';
-
-export const getServerSideProps: GetServerSideProps<{ exercises: Record<number, Exercise[]> }> = async () => {
+export default function QuizPage() {
   // Up to 15 random exercises of each difficulty, so every quiz is different.
-  return {
-    props: { exercises: pickQuizExercises(await getAllExercises()) },
-  };
-};
+  const state = useAsync(async () => pickQuizExercises(await getAllExercises()));
+  return <Loading state={state}>{(exercises) => <Quiz exercises={exercises} />}</Loading>;
+}

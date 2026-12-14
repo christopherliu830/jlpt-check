@@ -1,5 +1,4 @@
 import { Box } from '@chakra-ui/react';
-import { Fragment } from 'react';
 
 export function Divisions({ bars }: { bars: number | number[] }) {
   const divisionLocations = Array.isArray(bars)

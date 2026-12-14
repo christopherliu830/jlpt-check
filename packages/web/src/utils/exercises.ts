@@ -1,45 +1,42 @@
 import { joinDirectives, type Exercise, type ExerciseBank } from '@lletter/jlpt-exams';
-import bundledBank from '@lletter/jlpt-exams/exercises.json';
 import { toLookup } from 'utils/array';
 
 export type { Exercise };
 
-/** How long a fetched question bank is reused before it is fetched again. */
-const CACHE_MS = 5 * 60 * 1000;
-
-let cached: { bank: ExerciseBank; fetchedAt: number } | undefined;
+/** The copy built from packages/jlpt-exams and served next to the site. */
+const BUNDLED_URL = '/exercises.json';
 
 /**
- * Returns the question bank.
- *
- * When EXERCISES_URL is set (e.g. https://my-bucket.s3.amazonaws.com/exercises.json) the bank is
- * fetched from there and cached in memory for a few minutes. Otherwise, or if that fetch fails, the
- * copy built from packages/jlpt-exams at build time is used.
+ * Where to load the question bank from. Set VITE_EXERCISES_URL at build time to the S3/CloudFront
+ * URL of exercises.json to update questions without redeploying the site; otherwise the copy
+ * bundled with the site is used.
  */
-export async function getExerciseBank(): Promise<ExerciseBank> {
-  const url = process.env.EXERCISES_URL;
-  if (!url) {
-    return bundledBank as ExerciseBank;
+const EXERCISES_URL = import.meta.env.VITE_EXERCISES_URL || BUNDLED_URL;
+
+let pending: Promise<Exercise[]> | undefined;
+
+async function fetchBank(url: string): Promise<ExerciseBank> {
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error(`Could not load ${url}: ${response.status} ${response.statusText}`);
   }
-  if (cached && Date.now() - cached.fetchedAt < CACHE_MS) {
-    return cached.bank;
-  }
-  try {
-    const response = await fetch(url, { signal: AbortSignal.timeout(5000) });
-    if (!response.ok) {
-      throw new Error(`${response.status} ${response.statusText}`);
-    }
-    const bank = (await response.json()) as ExerciseBank;
-    cached = { bank, fetchedAt: Date.now() };
-    return bank;
-  } catch (err) {
-    console.error(`Could not fetch exercises from ${url}; using the bundled copy.`, err);
-    return cached?.bank ?? (bundledBank as ExerciseBank);
-  }
+  return response.json();
 }
 
-export async function getAllExercises(): Promise<Exercise[]> {
-  return joinDirectives(await getExerciseBank());
+/** Loads every exercise, joined with its directive. Fetched once per page load. */
+export function getAllExercises(): Promise<Exercise[]> {
+  pending ??= fetchBank(EXERCISES_URL)
+    .catch((err) => {
+      if (EXERCISES_URL === BUNDLED_URL) throw err;
+      console.error(err, 'Falling back to the bundled exercises.');
+      return fetchBank(BUNDLED_URL);
+    })
+    .then(joinDirectives)
+    .catch((err) => {
+      pending = undefined; // allow a retry
+      throw err;
+    });
+  return pending;
 }
 
 /** Picks up to `perDifficulty` random exercises of each difficulty, keyed by difficulty. */
