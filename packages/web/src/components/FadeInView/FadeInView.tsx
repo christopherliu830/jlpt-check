@@ -32,7 +32,7 @@ export function FadeInView({
 
   const handleAnimationComplete = (animationDefinition: string) => {
     if (animationDefinition === 'enter') setEntered(true);
-    onAnimationComplete && onAnimationComplete(animationDefinition);
+    onAnimationComplete?.(animationDefinition);
   };
 
   return (

@@ -1,8 +1,8 @@
 import { estimateAbilityEAP } from 'utils/irt2';
-import { Exercise } from 'utils/prisma';
+import { Exercise } from 'utils/exercises';
 
 export type QuizState = {
-  questions: { [key: number]: { success: boolean } };
+  questions: { [id: string]: { success: boolean } };
 };
 
 export type QuizEntry = {

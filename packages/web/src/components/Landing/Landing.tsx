@@ -3,26 +3,23 @@ import { Button, Center, Container, Flex, Text } from '@chakra-ui/react';
 
 import { Logo } from '../Logo/Logo';
 import { FadeInView } from '../FadeInView/FadeInView';
-import { useRouter } from 'next/router';
-import Head from 'next/head';
+import { useNavigate } from 'react-router';
 
 export function Landing(): React.ReactElement {
   const [leaving, setLeaving] = useState(false);
-  const router = useRouter();
+  const navigate = useNavigate();
 
   const handleStartTest = () => {
     setLeaving(true);
   };
 
   const handleAnimationDone = () => {
-    if (leaving) router.push('/quiz');
+    if (leaving) navigate('/quiz');
   };
 
   return (
     <Container h="100%" display="flex" flexDirection="column" justifyContent="space-between">
-      <Head>
-        <title>JLPTCheck: Test your Japanese</title>
-      </Head>
+      <title>JLPTCheck: Test your Japanese</title>
       <Flex h="66.66%" direction="column" textAlign="center" alignItems="center" justifyContent="space-around">
         <FadeInView open={!leaving}>
           <Logo fontSize="6xl" />

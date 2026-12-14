@@ -1,9 +1,23 @@
 {
   "name": "@lletter/jlpt-exams",
-  "version": "0.1.0",
-  "main": "exams.ts",
+  "version": "0.2.0",
+  "private": true,
+  "description": "JLPTCheck question bank (YAML source) and the build that turns it into exercises.json",
+  "exports": {
+    ".": "./src/index.ts",
+    "./exercises.json": "./dist/exercises.json"
+  },
+  "scripts": {
+    "build": "tsx scripts/build.ts",
+    "upload": "tsx scripts/upload.ts",
+    "typecheck": "tsc --noEmit"
+  },
   "devDependencies": {
-    "@types/js-yaml": "^4.0.5",
-    "js-yaml": "^4.1.0"
+    "@aws-sdk/client-s3": "^3.1189.0",
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^24.0.0",
+    "js-yaml": "^4.1.1",
+    "tsx": "^4.23.16",
+    "typescript": "~6.0.3"
   }
 }

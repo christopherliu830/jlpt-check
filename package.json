@@ -1,25 +1,28 @@
 {
   "name": "jlpt-check",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "description": "JLPT Check",
   "private": true,
   "workspaces": [
     "packages/*"
   ],
   "scripts": {
-    "build": "yarn workspaces foreach run build"
+    "build": "yarn workspaces foreach -At run build",
+    "dev": "yarn workspace @lletter/jlpt-web dev",
+    "lint": "yarn workspace @lletter/jlpt-web lint",
+    "typecheck": "yarn workspaces foreach -A run typecheck"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/lletter/jlpt-check.git"
+    "url": "git+https://github.com/christopherliu830/jlpt-check.git"
   },
   "author": {
     "name": "Christopher Liu",
     "email": "chrisliu@lletter.net"
   },
-  "homepage": "https://github.com/lletter/jlpt-check#readme",
-  "packageManager": "yarn@3.2.4",
-  "dependencies": {
-    "@vercel/postgres": "^0.5.0"
-  }
+  "homepage": "https://github.com/christopherliu830/jlpt-check#readme",
+  "engines": {
+    "node": ">=22.22.0"
+  },
+  "packageManager": "yarn@4.19.0"
 }

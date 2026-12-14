@@ -1,15 +1,15 @@
 import React from 'react';
 import { Flex, Spacer, useBreakpointValue } from '@chakra-ui/react';
-import { useRouter } from 'next/router';
+import { useNavigate } from 'react-router';
 
 import { Logo } from '../Logo/Logo';
 
 export function Navbar(): React.ReactElement {
-  const router = useRouter();
+  const navigate = useNavigate();
   const collapsed = useBreakpointValue({ base: true, md: false });
 
   const handleLogoClick = () => {
-    router.push('/');
+    navigate('/');
   };
 
   return (

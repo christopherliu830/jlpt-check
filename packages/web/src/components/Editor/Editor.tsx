@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Box, Container, Text } from '@chakra-ui/react';
 
-import type { Exercise } from 'utils/prisma';
+import type { Exercise } from 'utils/exercises';
 import MultipleChoice from 'components/MultipleChoice/MultipleChoice';
 import { ExerciseProvider } from 'components/ExerciseProvider/ExerciseProvider';
 import { ExerciseText } from 'components/ExerciseText/ExerciseText';

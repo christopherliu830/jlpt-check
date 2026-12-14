@@ -1,9 +1,9 @@
 import React, { useReducer, useState } from 'react';
-import { Center, Text, Container } from '@chakra-ui/layout';
+import { Center, Text, Container } from '@chakra-ui/react';
 import { FadeInView } from '../FadeInView/FadeInView';
 import { WrittenChoice, ListeningChoice, MultipleChoice } from './QuizChoice';
 import { Button } from '@chakra-ui/react';
-import { useRouter } from 'next/router';
+import { useNavigate } from 'react-router';
 
 type QuizState = Record<string, boolean>;
 
@@ -17,7 +17,7 @@ function quizReducer(state: QuizState, action: { type: string }) {
 export function Quiz() {
   const [state, dispatch] = useReducer(quizReducer, {});
   const [leaving, setLeaving] = useState(false);
-  const router = useRouter();
+  const navigate = useNavigate();
 
   const handleLeave = () => {
     setLeaving(true);
@@ -25,7 +25,7 @@ export function Quiz() {
 
   const handleAnimationDone = () => {
     if (leaving) {
-      router.push('/quiz');
+      navigate('/quiz');
     }
   };
 
